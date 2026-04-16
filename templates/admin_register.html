@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authority Registration | Sahayata AI</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1e272e; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; width: 100%; max-width: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border-top: 5px solid #0984e3; }
+        h2 { color: #2d3436; text-align: center; margin-bottom: 10px; }
+        p { text-align: center; color: #636e72; font-size: 0.9rem; margin-bottom: 25px; }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn { width: 100%; padding: 14px; background: #0984e3; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 16px; }
+        .btn:hover { background: #0873c4; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>⚖️ Authority Registration</h2>
+    <p>Register as an NGO, Labor Officer, or Legal Aid Provider.</p>
+    <form onsubmit="alert('Registration submitted for verification. You will be notified via email.'); window.location.href='/admin_login'; return false;">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Official Email Address" required>
+        <input type="text" placeholder="Organization / Department Name" required>
+        <input type="text" placeholder="License / Employee ID Number" required>
+        <select required>
+            <option value="">Select Role</option>
+            <option>Government Labor Officer</option>
+            <option>NGO Representative</option>
+            <option>Legal Counsel</option>
+        </select>
+        <input type="password" placeholder="Create Password" required>
+        <button type="submit" class="btn">Submit for Verification</button>
+    </form>
+    <p style="text-align:center; font-size: 0.8rem; margin-top:15px;">
+        Already have an account? <a href="/admin_login" style="color:#0984e3; text-decoration:none;">Login here</a>
+    </p>
+</div>
+</body>
+</html>

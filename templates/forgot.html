@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reset PIN | Sahayata AI</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2c3e50; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; font-size: 16px; }
+        .btn { width: 100%; padding: 14px; background: #2c3e50; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .btn-otp { background: #e67e22; }
+        #otpSection { display: none; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+        .success-text { color: #27ae60; font-size: 0.85rem; margin-top: -10px; margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Reset Security PIN</h2>
+    <p style="font-size: 0.9rem; color: #7f8c8d;" id="instruction">Enter Aadhaar/Mobile to get an OTP.</p>
+
+    <div id="step1">
+        <input type="text" id="phoneInput" placeholder="Aadhaar or Mobile Number" required>
+        <button type="button" class="btn" onclick="sendMockOTP()">Send OTP</button>
+    </div>
+
+    <div id="otpSection">
+        <span class="success-text">✔ OTP sent to your mobile (Demo: 1234)</span>
+        <input type="text" id="otpInput" placeholder="Enter 4-Digit OTP" maxlength="4">
+        <input type="password" id="newPin" placeholder="Enter New 6-Digit PIN">
+        <button type="button" class="btn btn-otp" onclick="verifyAndReset()">Verify & Reset PIN</button>
+    </div>
+
+    <p style="margin-top:20px;"><a href="/login" style="color:#e67e22; text-decoration:none; font-weight:bold;">← Back to Login</a></p>
+</div>
+
+<script>
+    function sendMockOTP() {
+        const phone = document.getElementById('phoneInput').value;
+        if (phone.length < 10) {
+            alert("Please enter a valid Mobile or Aadhaar number.");
+            return;
+        }
+
+        // Hide step 1, show step 2
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('otpSection').style.display = 'block';
+        document.getElementById('instruction').innerText = "Verify the code sent to your device.";
+    }
+
+    function verifyAndReset() {
+        const otp = document.getElementById('otpInput').value;
+        const pin = document.getElementById('newPin').value;
+
+        // Mock verification
+        if (otp === "1234") {
+            if (pin.length === 6) {
+                alert("✅ PIN Reset Successful! You can now login with your new PIN.");
+                window.location.href = '/login';
+            } else {
+                alert("Please enter a 6-digit PIN.");
+            }
+        } else {
+            alert("❌ Invalid OTP. Try '1234' for the demo.");
+        }
+    }
+</script>
+
+</body>
+</html>

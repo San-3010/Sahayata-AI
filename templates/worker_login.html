@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Login | Sahayata AI</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2c3e50; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; width: 100%; max-width: 350px; text-align: center; border-top: 6px solid #e67e22; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn { width: 100%; padding: 14px; background: #e67e22; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>👷 Worker Login</h2>
+    <form onsubmit="handleLogin(event)">
+        <input type="text" id="aadhaar" placeholder="12-Digit Aadhaar Number" required maxlength="12">
+        <input type="password" id="pin" placeholder="6-Digit PIN" required maxlength="6">
+        <button type="submit" class="btn">Secure Login</button>
+    </form>
+    <p style="font-size: 0.8rem; margin-top: 15px;">New worker? <a href="/register" style="color:#e67e22; text-decoration:none;">Register here</a></p>
+</div>
+
+<script>
+    function handleLogin(e) {
+        e.preventDefault();
+        const id = document.getElementById('aadhaar').value;
+        const pin = document.getElementById('pin').value;
+
+        // Redirects Worker to the AI Drafting Tool
+        if(id === "123456789012" && pin === "123456") {
+            window.location.href = '/main';
+        } else {
+            alert("❌ Invalid Credentials. Use 123456789012 / 123456");
+        }
+    }
+</script>
+</body>
+</html>

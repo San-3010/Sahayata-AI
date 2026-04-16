@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authority Portal | Sahayata AI</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1e272e; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 45px; border-radius: 15px; width: 100%; max-width: 380px; text-align: center; border-top: 6px solid #0984e3; }
+        input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn { width: 100%; padding: 15px; background: #0984e3; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>⚖️ Authority Portal</h2>
+    <form onsubmit="handleAdminLogin(event)">
+        <input type="email" id="adminEmail" placeholder="Official Email Address" required>
+        <input type="password" id="adminPass" placeholder="Password" required>
+        <button type="submit" class="btn">Authorized Login</button>
+    </form>
+    <p style="font-size: 0.85rem; margin-top: 25px;">Need access? <a href="/admin_register" style="color:#0984e3; text-decoration:none;">Register as Authority</a></p>
+</div>
+
+<script>
+    function handleAdminLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        const pass = document.getElementById('adminPass').value;
+
+        // Redirects Admin to the Analytics & Review Dashboard
+        const isValid = (email === "admin@sahayata.in" && pass === "admin123") ||
+                      (email === "abcd@gmail.com" && pass === "123456");
+
+        if (isValid) {
+            window.location.href = '/admin_dashboard';
+        } else {
+            alert("❌ Access Denied: Invalid Official Credentials.");
+        }
+    }
+</script>
+</body>
+</html>

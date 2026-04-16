@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayata AI | Worker Portal</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #e67e22; --bg: #f0f2f5; --white: #ffffff; --success: #27ae60; --blue: #0984e3; --emergency: #d35400; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; padding-bottom: 120px; }
+        .container { max-width: 850px; width: 100%; background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); position: relative; }
+
+        /* --- PERFECT LETTER PRINT FORMAT --- */
+        #printArea { display: none; }
+
+        @media print {
+            body * { visibility: hidden !important; }
+            #printArea {
+                display: block !important;
+                visibility: visible !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 50px;
+                background: white !important;
+                color: black !important;
+            }
+            #printableLetter {
+                visibility: visible !important;
+                display: block !important;
+                white-space: pre-wrap !important;
+                font-family: "Times New Roman", Times, serif !important;
+                font-size: 12pt !important;
+                line-height: 1.6 !important;
+                border: none !important;
+                background: transparent !important;
+                color: black !important;
+                margin: 0;
+                padding: 0;
+            }
+            #printHeader {
+                visibility: visible !important;
+                display: block !important;
+            }
+        }
+
+        /* Branding Header */
+        .brand-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .logo-box { background: var(--blue); color: white; padding: 10px; border-radius: 10px; font-size: 24px; }
+
+        /* Call Card */
+        .call-card { background: #fff3e0; border: 2px solid #ffb74d; padding: 25px; border-radius: 12px; margin-bottom: 25px; text-align: center; }
+        .num-display { font-size: 32px; font-weight: 800; color: var(--primary); margin: 10px 0; display: block; letter-spacing: 1px; }
+        .btn-call-link { display: inline-block; background: var(--emergency); color: white !important; padding: 16px 45px; border-radius: 8px; text-decoration: none !important; font-weight: bold; font-size: 18px; box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3); transition: 0.2s; cursor: pointer; border: none; }
+
+        /* Calling Overlay */
+        #callOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 10000; justify-content: center; align-items: center; }
+        .call-modal { background: #1a202c; color: white; padding: 40px; border-radius: 20px; text-align: center; width: 90%; max-width: 400px; }
+        .call-icon { font-size: 50px; color: #48bb78; margin-bottom: 20px; animation: pulseCall 1.5s infinite; }
+        @keyframes pulseCall { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        label { font-weight: 600; display: block; margin-top: 20px; color: var(--primary); }
+        select, textarea { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #ddd; font-size: 16px; box-sizing: border-box; }
+        textarea { height: 130px; resize: none; }
+        .button-group { display: flex; gap: 12px; margin-top: 25px; }
+        .btn { flex: 1; padding: 15px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; color: white; transition: 0.2s; }
+
+        /* Dashboard Results */
+        .result-box { margin-top: 30px; padding: 25px; border: 1px solid #eee; border-radius: 12px; display: none; background: #ffffff; }
+        .metric-card { background: #f8f9fa; padding: 15px; border-radius: 10px; border: 1px solid #eee; text-align: center; }
+        .progress-bg { width: 100%; background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; transition: 1.5s ease-in-out; }
+    </style>
+</head>
+<body>
+
+<div id="printArea">
+    <div id="printHeader" style="text-align: right; margin-bottom: 20px; font-weight: bold; border-bottom: 2px solid #333; padding-bottom: 10px;">
+        SAHAYATA AI | LEGAL ADVISORY REPORT
+    </div>
+    <pre id="printableLetter"></pre>
+</div>
+
+<div id="callOverlay">
+    <div class="call-modal">
+        <div class="call-icon">📞</div>
+        <h2>Connecting to Helpline...</h2>
+        <div id="overlayNum" style="font-size: 22px; color: #cbd5e0; margin: 15px 0;"></div>
+        <button class="btn" style="background:#f56565; padding:10px 20px; border-radius:20px; max-width:150px;" onclick="document.getElementById('callOverlay').style.display='none'">End Call</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="brand-header">
+        <div class="logo-box">⚖️</div>
+        <div>
+            <h2 style="margin:0;">Sahayata AI</h2>
+            <p style="margin:0; font-size: 13px; color: #636e72;">AI-Powered Rights Advisory & Triage</p>
+        </div>
+    </div>
+
+    <div class="call-card">
+        <span style="color: #e65100; font-weight: bold; font-size: 12px; letter-spacing: 1px;">OFFICIAL HELPLINE</span>
+        <div id="displayNum" class="num-display">+91 11 2338 9021</div>
+        <button onclick="triggerCall()" class="btn-call-link">Tap to Call Now</button>
+    </div>
+
+    <label>Working Location & Language</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="stateSelect" onchange="updateHelpline(this.value)">
+            <option value="India">India</option>
+            <option value="Dubai">Dubai (UAE)</option>
+            <option value="Japan">Japan</option>
+            <option value="Spain">Spain</option>
+            <option value="France">France</option>
+            <option value="Germany">Germany</option>
+        </select>
+        <select id="langSelect">
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="ml-IN">Malayalam (മലയാളം)</option>
+            <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+            <option value="te-IN">Telugu (తెలుగు)</option>
+            <option value="ar-SA">Arabic (العربية)</option>
+            <option value="ja-JP">Japanese (日本語)</option>
+            <option value="es-ES">Spanish (Español)</option>
+            <option value="fr-FR">French (Français)</option>
+            <option value="de-DE">German (Deutsch)</option>
+        </select>
+    </div>
+
+    <label>Describe the Violation</label>
+    <textarea id="complaintInput" placeholder="Type or speak what happened..."></textarea>
+
+    <div class="button-group">
+        <button id="voiceBtn" class="btn" style="background: var(--accent);" onclick="toggleVoice()">🎤 Start Speaking</button>
+        <button class="btn" style="background: var(--blue);" onclick="submitComplaint()">Run AI Analysis</button>
+    </div>
+
+    <div id="result" class="result-box">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+            <div class="metric-card">
+                <small style="font-weight: bold;">LEGAL GROUNDING</small>
+                <div id="groundingVal" style="font-size: 26px; font-weight: bold; color: var(--success);">0%</div>
+                <div class="progress-bg"><div id="groundingBar" class="progress-fill" style="background: var(--success); width: 0%;"></div></div>
+            </div>
+            <div class="metric-card">
+                <small style="font-weight: bold;">BLEU SCORE</small>
+                <div id="bleuVal" style="font-size: 26px; font-weight: bold; color: var(--blue);">0.00</div>
+                <div class="progress-bg"><div id="bleuBar" class="progress-fill" style="background: var(--blue); width: 0%;"></div></div>
+            </div>
+        </div>
+
+        <p><strong>Detected Category:</strong> <span id="catText"></span> <span id="severityBadge" style="color:white; padding: 4px 12px; border-radius: 20px; font-size: 11px; margin-left: 10px;"></span></p>
+
+        <div style="background: #f1f9ff; border-left: 5px solid var(--blue); padding: 20px; border-radius: 4px; margin: 15px 0;">
+            <strong style="color: var(--blue);">Applicable Statute:</strong><br>
+            <span id="lawTitle" style="font-size: 18px; font-weight: bold; color: #2c3e50;"></span>
+            <p style="margin: 10px 0;"><strong>Relevant Sections:</strong> <span id="legalSections" style="font-weight: bold; color: #d35400;"></span></p>
+            <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; border-left: 3px solid #1976d2;">
+                <small><strong>💡 Legal Rights Summary:</strong></small><br>
+                <span id="rightsSummary" style="font-size: 14px;"></span>
+            </div>
+        </div>
+
+        <p style="font-size: 13px;">📍 <strong>Official Contact:</strong> <span id="authContact"></span></p>
+
+        <h4>Formal Complaint Draft:</h4>
+        <pre id="letterDraft" style="white-space: pre-wrap; background: #2d3436; color: #ecf0f1; padding: 20px; border-radius: 8px; font-size: 13px;"></pre>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button onclick="window.print()" style="flex: 1; background: var(--primary); color: white; padding: 15px; border-radius: 8px; border: none; font-weight: bold;">📄 Print Letter</button>
+            <button onclick="location.reload()" style="flex: 1; background: white; color: #636e72; padding: 15px; border-radius: 8px; border: 1px solid #ddd; font-weight: bold;">🔄 New Report</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentCallLink = "tel:+911123389021";
+    let recognition;
+    let isListening = false;
+
+    function updateHelpline(val) {
+        const data = {
+            "India": { num: "+91 11 2338 9021", link: "tel:+911123389021" },
+            "Dubai": { num: "80084 (MOHRE)", link: "tel:80084" },
+            "Japan": { num: "0570-001-701", link: "tel:0570001701" },
+            "Spain": { num: "+34 91 363 00 00", link: "tel:+34913630000" },
+            "France": { num: "+33 4 86 94 67 50", link: "tel:+33486946750" },
+            "Germany": { num: "+49 30 18527-0", link: "tel:+4930185270" }
+        };
+        const selected = data[val] || data["India"];
+        document.getElementById('displayNum').innerText = selected.num;
+        currentCallLink = selected.link;
+    }
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.onresult = (e) => {
+            let t = '';
+            for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+            document.getElementById('complaintInput').value = t;
+        };
+    }
+
+    function toggleVoice() {
+        if (!isListening) {
+            recognition.lang = document.getElementById('langSelect').value;
+            recognition.start();
+            isListening = true;
+            document.getElementById('voiceBtn').innerText = "🛑 Stop Recording...";
+            document.getElementById('voiceBtn').style.background = "#d63031";
+        } else {
+            recognition.stop();
+            isListening = false;
+            document.getElementById('voiceBtn').innerText = "🎤 Start Speaking";
+            document.getElementById('voiceBtn').style.background = "var(--accent)";
+        }
+    }
+
+    function triggerCall() {
+        document.getElementById('overlayNum').innerText = document.getElementById('displayNum').innerText;
+        document.getElementById('callOverlay').style.display = 'flex';
+        setTimeout(() => { window.location.href = currentCallLink; }, 2500);
+    }
+
+    async function submitComplaint() {
+        const text = document.getElementById('complaintInput').value;
+        const state = document.getElementById('stateSelect').value;
+        if(!text) return alert("Please enter details.");
+
+        try {
+            const res = await fetch('/analyze_complaint', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text: text, state: state})
+            });
+            const d = await res.json();
+
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('catText').innerText = d.category;
+            document.getElementById('lawTitle').innerText = d.law_reference;
+            document.getElementById('legalSections').innerText = d.legal_sections;
+            document.getElementById('rightsSummary').innerText = d.rights_summary;
+            document.getElementById('authContact').innerText = d.authority_name;
+            document.getElementById('letterDraft').innerText = d.draft_letter;
+            document.getElementById('printableLetter').innerText = d.draft_letter;
+
+            document.getElementById('groundingVal').innerText = d.grounding_score + "%";
+            document.getElementById('groundingBar').style.width = d.grounding_score + "%";
+
+            const bleuDecimal = (d.translation_accuracy / 100).toFixed(2);
+            document.getElementById('bleuVal').innerText = bleuDecimal;
+            document.getElementById('bleuBar').style.width = d.translation_accuracy + "%";
+
+            const badge = document.getElementById('severityBadge');
+            badge.innerText = d.severity;
+            if(d.severity === "CRITICAL") {
+                badge.style.background = "#d63031"; badge.style.color = "white";
+            } else if (d.severity === "High") {
+                badge.style.background = "#e67e22"; badge.style.color = "white";
+            } else {
+                badge.style.background = "#f1c40f"; badge.style.color = "#2c3e50";
+            }
+
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        } catch (e) { alert("Server Error."); }
+    }
+</script>
+</body>
+</html>

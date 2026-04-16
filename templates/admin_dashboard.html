@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Dashboard | Sahayata AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        :root { --primary: #1a202c; --accent: #3182ce; --bg: #f7fafc; --white: #ffffff; --danger: #e53e3e; --warning: #ed8936; --success: #38a169; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 0; }
+
+        /* NAVIGATION BAR */
+        .nav-bar { background: var(--primary); color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 20px; }
+        .logout-btn { background: var(--danger); color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .logout-btn:hover { background: #c53030; }
+
+        .content-wrapper { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+
+        /* STATISTICAL CARDS */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 35px; }
+        .stat-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 5px solid transparent; }
+        .stat-card.total { border-top-color: var(--blue); }
+        .stat-card.emergency { border-top-color: var(--danger); }
+        .stat-card.resolved { border-top-color: var(--success); }
+        .stat-card h3 { margin: 0; color: #718096; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-card p { margin: 10px 0 0; font-size: 42px; font-weight: 800; color: var(--primary); }
+
+        /* DASHBOARD GRID */
+        .dashboard-container { display: grid; grid-template-columns: 3fr 2fr; gap: 30px; }
+        .box { background: var(--white); border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { margin-top: 0; font-size: 18px; color: var(--primary); border-bottom: 2px solid #edf2f7; padding-bottom: 15px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: #a0aec0; font-size: 12px; text-transform: uppercase; padding: 12px; border-bottom: 2px solid #edf2f7; }
+        td { padding: 15px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; }
+
+        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; border: 1px solid #e2e8f0; }
+        .urgent { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+        .pending { background: #f7fafc; color: #4a5568; }
+        .resolved-pill { background: #f0fff4; color: #2f855a; border-color: #9ae6b4; }
+
+        .action-btn { background: white; border: 1px solid #cbd5e0; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s; }
+        .action-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .action-btn.active { background: var(--success); color: white; border-color: var(--success); }
+
+        #chartContainer { height: 350px; position: relative; }
+    </style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <div class="nav-brand">⚖️ Sahayata AI: Authority Console</div>
+    <button class="logout-btn" onclick="window.location.href='/'">Logout</button>
+</div>
+
+<div class="content-wrapper">
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <h3>Total Reports</h3>
+            <p>141</p>
+        </div>
+        <div class="stat-card emergency">
+            <h3>Emergencies</h3>
+            <p>14</p>
+        </div>
+        <div class="stat-card resolved">
+            <h3>Resolved</h3>
+            <p>89</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="box">
+            <h2>📋 Recent Reports for Review</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Issue Category</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="reportsBody">
+                <tr>
+                    <td>16 Apr</td>
+                    <td><b>India</b></td>
+                    <td>General Grievance</td>
+                    <td><span class="status-pill pending">PENDING</span></td>
+                    <td><button class="action-btn" onclick="handleAction(this)">Take Action</button></td>
+                </tr>
+                <tr>
+                    <td>16 Apr</td>
+                    <td><b>Dubai</b></td>
+                    <td>General Grievance</td>
+                    <td><span class="status-pill pending">PENDING</span></td>
+                    <td><button class="action-btn" onclick="handleAction(this)">Take Action</button></td>
+                </tr>
+                <tr>
+                    <td>16 Apr</td>
+                    <td><b>India</b></td>
+                    <td>General Grievance</td>
+                    <td><span class="status-pill pending">PENDING</span></td>
+                    <td><button class="action-btn" onclick="handleAction(this)">Take Action</button></td>
+                </tr>
+                <tr>
+                    <td>16 Apr</td>
+                    <td><b>India</b></td>
+                    <td>General Grievance</td>
+                    <td><span class="status-pill pending">PENDING</span></td>
+                    <td><button class="action-btn" onclick="handleAction(this)">Take Action</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="box">
+            <h2>📊 Global Trends (%)</h2>
+            <div id="chartContainer">
+                <canvas id="trendsChart"></canvas>
+            </div>
+            <p style="text-align:center; font-size: 12px; color: #718096; margin-top: 30px;">
+                Live distribution of incoming labor violation reports.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function handleAction(btn) {
+        const row = btn.closest('tr');
+        const statusPill = row.querySelector('.status-pill');
+
+        if (!btn.classList.contains('active')) {
+            btn.innerText = "Investigating...";
+            btn.classList.add('active');
+            statusPill.innerText = "IN REVIEW";
+            statusPill.style.background = "#ebf8ff";
+            statusPill.style.color = "#2b6cb0";
+        } else {
+            btn.innerText = "Resolved ✅";
+            btn.style.opacity = "0.6";
+            btn.disabled = true;
+            statusPill.innerText = "RESOLVED";
+            statusPill.className = "status-pill resolved-pill";
+            statusPill.style.background = "#f0fff4";
+            statusPill.style.color = "#2f855a";
+        }
+    }
+
+    const ctx = document.getElementById('trendsChart').getContext('2d');
+    Chart.register(ChartDataLabels);
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Wages', 'Safety', 'Fatal', 'General'],
+            datasets: [{
+                data: [35, 25, 20, 20],
+                backgroundColor: ['#ed8936', '#fc8181', '#e53e3e', '#3182ce'],
+                borderWidth: 0,
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' },
+                datalabels: {
+                    color: '#fff',
+                    font: { weight: 'bold', size: 14 },
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => { sum += data; });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        return percentage;
+                    }
+                }
+            },
+            cutout: '65%'
+        }
+    });
+</script>
+</body>
+</html>

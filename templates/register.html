@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Sahayata AI</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2c3e50; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        h2 { color: #2c3e50; margin-bottom: 20px; text-align: center; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn { width: 100%; padding: 14px; background: #e67e22; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Worker Registration</h2>
+    <form onsubmit="alert('Registration Successful! Please login.'); window.location.href='/login'; return false;">
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Aadhaar Number (12 Digit)" required pattern="\d{12}">
+        <input type="tel" placeholder="Mobile Number" required>
+        <select required>
+            <option value="">Select Industry</option>
+            <option>Construction</option>
+            <option>Agriculture</option>
+            <option>Manufacturing</option>
+        </select>
+        <input type="password" placeholder="Create 6-Digit PIN" required maxlength="6">
+        <button type="submit" class="btn">Create Account</button>
+    </form>
+    <p style="text-align:center; font-size: 0.8rem; margin-top:15px;">
+        Already have an account? <a href="/login" style="color:#e67e22;">Login here</a>
+    </p>
+</div>
+</body>
+</html>
